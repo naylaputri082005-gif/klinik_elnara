@@ -21,18 +21,7 @@
         @foreach($pakets as $paket)
             <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition">
                 <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
-                            {{ $paket->kategori_usia }}
-                        </span>
-                        @if($paket->badge)
-                            <span class="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                                {{ $paket->badge }}
-                            </span>
-                        @endif
-                    </div>
-
-                    <h4 class="text-lg font-bold text-slate-900 mt-3">{{ $paket->nama_paket }}</h4>
+                    <h4 class="text-lg font-bold text-slate-900">{{ $paket->nama_paket }}</h4>
                     <p class="text-xs font-semibold text-slate-500 mt-0.5">{{ $paket->metode }}</p>
 
                     <div class="my-4 p-3 rounded-2xl bg-slate-50 border border-slate-100">

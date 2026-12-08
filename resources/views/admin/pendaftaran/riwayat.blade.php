@@ -42,64 +42,71 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold border-b border-slate-100">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] font-bold tracking-wide border-b border-slate-100">
                     <tr>
-                        <th class="py-3.5 px-6 whitespace-nowrap">No. Pendaftaran</th>
-                        <th class="py-3.5 px-6 whitespace-nowrap">No. Antrean</th>
-                        <th class="py-3.5 px-6">Data Pasien</th>
-                        <th class="py-3.5 px-6">Wali / No. WA</th>
-                        <th class="py-3.5 px-6">Paket & Biaya</th>
-                        <th class="py-3.5 px-6">Tanggal Tindakan</th>
-                        <th class="py-3.5 px-6">Status</th>
-                        <th class="py-3.5 px-6 text-center">Aksi</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">No. Reg &amp; Antrean</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Data Pasien</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Wali / No. WA</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Paket &amp; Biaya</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Tanggal Tindakan</th>
+                        <th class="py-3.5 px-4 whitespace-nowrap">Status</th>
+                        <th class="py-3.5 px-4 text-center whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
                     @forelse($pendaftarans as $item)
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="py-4 px-6 font-mono font-bold text-slate-900 whitespace-nowrap">
-                                {{ $item->no_pendaftaran }}
-                            </td>
-                            <td class="py-4 px-6 whitespace-nowrap">
-                                <span class="inline-flex items-center justify-center font-mono font-black text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1 rounded-lg text-xs">
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                                <span class="font-mono font-bold text-slate-900 block">{{ $item->no_pendaftaran }}</span>
+                                <span class="inline-flex items-center justify-center font-mono font-black text-teal-900 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md text-[11px] mt-1">
                                     {{ $item->no_antrean ?? '-' }}
                                 </span>
                             </td>
-                            <td class="py-4 px-6">
-                                <span class="font-bold text-slate-900 block">{{ $item->nama_anak }}</span>
-                                <span class="text-xs text-slate-500">
-                                    Usia: {{ $item->formatted_usia_singkat }}
-                                    @if($item->berat_badan) • BB: {{ $item->berat_badan }} kg @endif
-                                    @if($item->tinggi_badan) • TB: {{ $item->tinggi_badan }} cm @endif
-                                </span>
+                            <td class="py-3.5 px-4 align-top">
+                                <span class="font-bold text-slate-900 text-[13px] block whitespace-nowrap">{{ $item->nama_anak }}</span>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-semibold text-slate-600">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 whitespace-nowrap">
+                                        Usia: {{ $item->formatted_usia_singkat }}
+                                    </span>
+                                    @if($item->berat_badan)
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 whitespace-nowrap">
+                                            BB: {{ $item->berat_badan }} kg
+                                        </span>
+                                    @endif
+                                    @if($item->tinggi_badan)
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 whitespace-nowrap">
+                                            TB: {{ $item->tinggi_badan }} cm
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
-                            <td class="py-4 px-6">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
                                 <span class="font-semibold text-slate-800 block">{{ $item->nama_orang_tua }}</span>
-                                <span class="text-xs text-slate-500 font-mono">{{ $item->no_whatsapp }}</span>
+                                <span class="text-[11px] text-slate-500 font-mono block mt-0.5">{{ $item->no_whatsapp }}</span>
                             </td>
-                            <td class="py-4 px-6">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
                                 <span class="font-bold text-slate-900 block">{{ $item->paketSunat->nama_paket ?? '-' }}</span>
-                                <span class="text-xs text-slate-500">{{ $item->formatted_biaya }}</span>
+                                <span class="text-[11px] font-semibold text-emerald-700 block mt-0.5">{{ $item->formatted_biaya }}</span>
                             </td>
-                            <td class="py-4 px-6 whitespace-nowrap text-xs">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
                                 <span class="font-bold text-slate-800 block">{{ $item->tanggal_tindakan->translatedFormat('d M Y') }}</span>
-                                <span class="text-slate-500">{{ $item->sesi_waktu }}</span>
+                                <span class="text-[11px] text-slate-500 block mt-0.5">{{ $item->sesi_waktu }}</span>
                             </td>
-                            <td class="py-4 px-6 whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">
+                            <td class="py-3.5 px-4 whitespace-nowrap align-top">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
                                     <i class="fa-solid fa-circle-check"></i> Selesai
                                 </span>
                             </td>
-                            <td class="py-4 px-6 text-center whitespace-nowrap">
-                                <a href="{{ route('admin.pendaftaran.show', $item->id) }}" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap align-top">
+                                <a href="{{ route('admin.pendaftaran.show', $item->id) }}" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold transition">
                                     <i class="fa-solid fa-eye"></i> Detail
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="py-10 text-center text-slate-400">Belum ada riwayat pesanan yang selesai.</td>
+                            <td colspan="7" class="py-10 text-center text-slate-400">Belum ada riwayat pesanan yang selesai.</td>
                         </tr>
                     @endforelse
                 </tbody>

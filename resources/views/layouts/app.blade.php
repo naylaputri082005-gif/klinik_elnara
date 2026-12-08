@@ -290,40 +290,6 @@
         </div>
     </footer>
 
-    <!-- Floating Official Verification Stamp: Small Blue Checkmark Icon (CSS Only) -> Direct Link to Indeks Karya MI (http://127.0.0.1:8080/) -->
-    <style>
-        .stempel-indeks-mi {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 40;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 9999px;
-            background: #2563eb;
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .stempel-indeks-mi:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
-        }
-    </style>
-    <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener noreferrer"
-       class="stempel-indeks-mi"
-       title="Terverifikasi Resmi • Indeks Karya MI (IDX-MI-2026-004)"
-       aria-label="Terverifikasi Indeks Karya MI">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 13l4 4L19 7"/>
-        </svg>
-    </a>
-
     <!-- Scripts -->
     <script>
         const btn = document.getElementById('mobile-menu-btn');
